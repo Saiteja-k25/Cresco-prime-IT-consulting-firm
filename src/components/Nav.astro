@@ -2,12 +2,11 @@
 // Floating nav bar and full-screen menu, after the tux.co reference: a frosted bar, a lime panel with huge links.
 import Mark from './Mark.astro';
 
-// Contact is the footer, which every page has: "#contact" stays on the current page.
 const links = [
   { href: '/services/', label: 'Services', meta: 'What we do', note: 'Advise, build, automate, run' },
   { href: '/about/', label: 'About', meta: 'Since 2026', note: 'Cresco means “I grow”' },
   { href: '/careers/', label: 'Careers', meta: 'Open roles', note: 'Identity, cloud, SAP, networks' },
-  { href: '#contact', label: 'Contact', meta: 'Email us', note: 'hr@crescoprime.com' },
+  { href: '/contact/', label: 'Contact', meta: 'Email us', note: 'hr@crescoprime.com' },
 ];
 const path = (p: string) => p.replace(/\/$/, '') || '/'; // "/about/" and "/about" are the same page
 // The page's own link is marked current, and Careers stays marked on a role's page.

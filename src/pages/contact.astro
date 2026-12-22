@@ -1,0 +1,536 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, ORG_ID, groups, crumbs } from '../lib/site.js';
+
+const email = 'hr@crescoprime.com';
+const mailto = `mailto:${email}?subject=${encodeURIComponent('New project')}`;
+const phoneDisplay = '+1 248 491 9357';
+const phoneHref = 'tel:+12484919357';
+const whatsappUrl = 'https://wa.me/12484919357';
+const linkedinUrl = 'https://www.linkedin.com/company/cresco-prime/';
+const instagramUrl = 'https://www.instagram.com/crescoprime/';
+const arrow = 'M3.5 12H19M13.1 8l6.9 4-6.9 4';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const topics = [...groups.map((g) => g.name), 'General enquiry'];
+
+const page = {
+  '@type': 'ContactPage',
+  url: `${SITE}/contact/`,
+  name: 'Contact Cresco Prime',
+  about: { '@id': ORG_ID },
+};
+---
+<Base
+  title="Contact | Cresco Prime"
+  description="Get in touch with Cresco Prime in Frisco, Texas. Send a message or reach us by email, phone, WhatsApp, LinkedIn or Instagram."
+  schema={[page, crumbs(['Contact', '/contact/'])]}
+>
+  <PageHead title="Contact" lede="Tell us what slows your team down." />
+
+  <section class="contact" aria-label="Contact details and message form">
+    <div class="contact__body">
+      <aside class="contact__aside" aria-label="Direct contact details">
+        <dl class="contact__facts">
+          <div>
+            <dt class="mono">Email</dt>
+            <dd>
+              <a class="link" href={mailto}>
+                <span class="link__text">{email}</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">Phone</dt>
+            <dd>
+              <a class="link" href={phoneHref}>
+                <span class="link__text">{phoneDisplay}</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">WhatsApp</dt>
+            <dd>
+              <a class="link link--out" href={whatsappUrl} target="_blank" rel="noopener">
+                <span class="link__text">Message on WhatsApp</span>
+                <svg class="link__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={arrow} /></svg>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">Location</dt>
+            <dd>Frisco, Texas, United States</dd>
+          </div>
+          <div>
+            <dt class="mono">Social</dt>
+            <dd class="contact__social">
+              <a class="link link--out" href={linkedinUrl} target="_blank" rel="noopener">
+                <span class="link__text">LinkedIn</span>
+                <svg class="link__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={arrow} /></svg>
+              </a>
+              <a class="link link--out" href={instagramUrl} target="_blank" rel="noopener">
+                <span class="link__text">Instagram</span>
+                <svg class="link__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d={arrow} /></svg>
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="contact__form-wrap" data-contact data-sitekey={turnstileKey} data-mailto={mailto}>
+        <form action="/api/contact" method="post" novalidate>
+          <div class="contact__trap" aria-hidden="true">
+            <label for="c-website">Leave this blank</label>
+            <input id="c-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="contact__grid">
+            <div class="field">
+              <label for="c-name">Full name</label>
+              <input id="c-name" name="name" required maxlength="120" autocomplete="name" />
+              <p class="field__error" id="c-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" />
+              <p class="field__error" id="c-email-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-company">Company <span>(optional)</span></label>
+              <input id="c-company" name="company" maxlength="160" autocomplete="organization" />
+              <p class="field__error" id="c-company-error"></p>
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone <span>(optional)</span></label>
+              <input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" />
+              <p class="field__error" id="c-phone-error"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="c-topic">How can we help? <span>(optional)</span></label>
+              <select id="c-topic" name="topic">
+                <option value="">Choose a topic</option>
+                {topics.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <p class="field__error" id="c-topic-error"></p>
+            </div>
+            <div class="field field--wide">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="6" required maxlength="3000" placeholder="Tell us about your project, timeline or question."></textarea>
+              <p class="field__error" id="c-message-error"></p>
+            </div>
+            <div class="field field--wide field--check">
+              <input id="c-consent" name="consent" type="checkbox" value="yes" required />
+              <label for="c-consent">
+                I agree to Cresco Prime handling my message as described in the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.
+              </label>
+              <p class="field__error" id="c-consent-error"></p>
+            </div>
+          </div>
+
+          <div class="contact__check" data-turnstile></div>
+          <p class="contact__status" role="status" aria-live="polite"></p>
+
+          <button class="cta contact__send" type="submit">
+            <span class="cta__label" data-label="Send message">Send message</span>
+            <span class="cta__chip" aria-hidden="true">
+              <svg class="cta__arrow" viewBox="0 0 24 24"><path d={arrow} /></svg>
+              <span class="cta__over"><svg class="cta__arrow" viewBox="0 0 24 24"><path d={arrow} /></svg></span>
+            </span>
+          </button>
+          <noscript>
+            <p class="contact__noscript">
+              JavaScript is turned off, so this form cannot send. Please <a href={mailto}>email {email}</a> instead.
+            </p>
+          </noscript>
+        </form>
+
+        <div class="contact__done" hidden tabindex="-1">
+          <h2 class="contact__done-title">Message sent.</h2>
+          <p>
+            Thank you, <span data-out="name"></span>. Your message has reached our team, and a confirmation is on its
+            way to <span data-out="email"></span>.
+          </p>
+          <button class="link" type="button" data-reset><span class="link__text">Send another message</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const wrap = document.querySelector('[data-contact]');
+  if (wrap) {
+    const form = wrap.querySelector('form');
+    const status = wrap.querySelector('.contact__status');
+    const done = wrap.querySelector('.contact__done');
+    const sendButton = wrap.querySelector('.contact__send');
+    const holder = wrap.querySelector('[data-turnstile]');
+    let widget = null;
+    let pending = null;
+    let ready = null;
+
+    const say = (text, link) => {
+      status.textContent = text;
+      if (link) {
+        const a = Object.assign(document.createElement('a'), { href: wrap.dataset.mailto, textContent: link });
+        status.append(' ', a, '.');
+      }
+    };
+
+    const humanCheck = () =>
+      new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject('slow'), 120000);
+        pending = {
+          resolve: (t) => (clearTimeout(timer), resolve(t)),
+          reject: (c) => (clearTimeout(timer), reject(c)),
+        };
+        window.turnstile.reset(widget);
+        window.turnstile.execute(widget);
+      }).finally(() => (pending = null));
+
+    const turnstileReady = () =>
+      window.turnstile
+        ? Promise.resolve()
+        : new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.async = true;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.append(s);
+          });
+
+    const load = async () => {
+      if (!wrap.dataset.sitekey) return;
+      try {
+        await turnstileReady();
+        widget ??= window.turnstile.render(holder, {
+          sitekey: wrap.dataset.sitekey,
+          theme: 'light',
+          size: 'flexible',
+          execution: 'execute',
+          appearance: 'interaction-only',
+          retry: 'never',
+          callback: (token) => pending?.resolve(token),
+          'error-callback': (code) => (pending?.reject(code), true),
+          'timeout-callback': () => pending?.reject('timeout'),
+          'before-interactive-callback': () => {
+            say('Please tick “Verify you are human” above to send your message.');
+            holder.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          },
+        });
+      } catch {
+        ready = null;
+        say('The spam check could not load. You can also', 'email hr@crescoprime.com');
+      }
+    };
+
+    // Load Turnstile only when the visitor interacts with the form.
+    form.addEventListener('focusin', () => (ready ??= load()), { once: true });
+
+    const mark = (name, message) => {
+      const input = form.elements[name];
+      const error = input?.id && form.querySelector(`#${input.id}-error`);
+      if (!error) return;
+      input.toggleAttribute('aria-invalid', !!message);
+      if (message) input.setAttribute('aria-describedby', error.id);
+      else input.removeAttribute('aria-describedby');
+      error.textContent = message || '';
+    };
+
+    const check = () => {
+      const errors = {};
+      const value = (n) => form.elements[n].value.trim();
+      if (!value('name')) errors.name = 'Please enter your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) errors.email = 'Please enter a valid email address.';
+      if (value('message').length < 10) errors.message = 'Please write a short message (at least 10 characters).';
+      if (!form.elements.consent.checked) errors.consent = 'Please tick this box to send your message.';
+      return errors;
+    };
+
+    const show = (name) => {
+      const input = form.elements[name];
+      input?.closest('.field')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      input?.focus({ preventScroll: true });
+    };
+
+    const clear = (e) => {
+      if (!e.target.hasAttribute?.('aria-invalid')) return;
+      mark(e.target.name, '');
+      if (!form.querySelector('[aria-invalid]')) say('');
+    };
+    form.addEventListener('input', clear);
+    form.addEventListener('change', clear);
+
+    wrap.querySelector('[data-reset]').addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      say('');
+      form.elements.name.focus();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      say('');
+      const errors = check();
+      for (const el of form.elements) if (el.name && el.id) mark(el.name, errors[el.name]);
+      const first = Object.keys(errors)[0];
+      if (first) {
+        show(first);
+        say('Please check the highlighted fields.');
+        return;
+      }
+      if (!wrap.dataset.sitekey) {
+        say('The contact form is not switched on yet. Please', 'email hr@crescoprime.com');
+        return;
+      }
+      sendButton.disabled = true;
+      say('Checking the form…');
+      await (ready ??= load());
+      if (widget === null) {
+        sendButton.disabled = false;
+        say('The spam check could not load. Please reload the page, or', 'email hr@crescoprime.com');
+        return;
+      }
+      let token;
+      try {
+        token = await humanCheck();
+      } catch (code) {
+        sendButton.disabled = false;
+        say(`The spam check did not finish (${code}). Please send again, or`, 'email hr@crescoprime.com');
+        return;
+      }
+      say('Sending your message…');
+      try {
+        const body = new FormData(form);
+        body.set('cf-turnstile-response', token);
+        const response = await fetch(form.action, { method: 'POST', body });
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.ok) {
+          done.querySelector('[data-out="name"]').textContent = form.elements.name.value.trim().split(/\s+/)[0];
+          done.querySelector('[data-out="email"]').textContent = form.elements.email.value.trim();
+          form.hidden = true;
+          done.hidden = false;
+          done.focus();
+          form.reset();
+          return;
+        }
+        if (result.errors) {
+          for (const [n, m] of Object.entries(result.errors)) mark(n, m);
+          show(Object.keys(result.errors)[0]);
+        }
+        say(result.message || 'Something went wrong. Please try again, or', result.message ? null : 'email hr@crescoprime.com');
+      } catch {
+        say('Your message could not be sent. Please check your connection and try again, or', 'email hr@crescoprime.com');
+      } finally {
+        sendButton.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    --rule: color-mix(in srgb, var(--ink) 16%, var(--ground));
+    padding: 0 var(--pad) clamp(5rem, 11vw, 10rem);
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  .contact__body {
+    display: grid;
+    grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+    gap: 3rem clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact__aside {
+    position: sticky;
+    top: 7rem;
+  }
+  .contact__facts {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+  }
+  .contact__facts dt {
+    color: var(--muted);
+  }
+  .contact__facts dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .contact__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .contact__form-wrap {
+    max-width: 46rem;
+  }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+  .field label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .field label span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .field input:not([type='checkbox']),
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--ground));
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, white 55%, var(--ground));
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: color-mix(in srgb, var(--ink) 45%, var(--ground));
+  }
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  .field input[aria-invalid],
+  .field select[aria-invalid],
+  .field textarea[aria-invalid] {
+    border-color: #b42318;
+  }
+  .field--check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+  .field--check input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--ink);
+  }
+  .field--check label {
+    font-weight: 400;
+    line-height: 1.45;
+  }
+  .field--check label a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  .field--check .field__error {
+    grid-column: 1 / -1;
+  }
+  .field__error {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.875rem;
+  }
+  .field__error:empty {
+    display: none;
+  }
+
+  .contact__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .contact__check {
+    margin-top: 1.5rem;
+  }
+  .contact__status {
+    min-height: 1.5em;
+    margin: 0.75rem 0 1.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .contact__status a {
+    color: var(--ink);
+    text-underline-offset: 0.2em;
+  }
+  .contact__send:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .contact__noscript {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .contact__noscript a {
+    color: var(--ink);
+  }
+
+  .contact__done {
+    padding: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    background: color-mix(in srgb, white 35%, var(--ground));
+  }
+  .contact__done:focus {
+    outline: none;
+  }
+  .contact__done-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-stretch: 78%;
+    font-weight: 680;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+  }
+  .contact__done p {
+    margin: 0 0 1.5rem;
+    max-width: 44ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .contact__body {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .contact__aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+    .contact__send {
+      width: 100%;
+    }
+  }
+</style>

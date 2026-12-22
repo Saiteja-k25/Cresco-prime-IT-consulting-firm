@@ -3,7 +3,7 @@ import { SITE } from '../lib/site.js';
 import { jobs, posted } from '../lib/jobs.js';
 
 const updated = '2026-11-19'; // change when the fixed pages change
-const pages = ['/', '/services/', '/about/', '/careers/', '/privacy/', '/terms/'].map((path) => [path, updated]);
+const pages = ['/', '/services/', '/about/', '/careers/', '/contact/', '/privacy/', '/terms/'].map((path) => [path, updated]);
 const roles = jobs.map((job) => [`/careers/${job.slug}/`, posted]);
 
 export function GET() {
