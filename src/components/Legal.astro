@@ -10,8 +10,10 @@ const { title, description } = Astro.props;
 ---
 <Base title={`${title} | Cresco Prime`} description={description}>
   <article class="legal">
-    <h1 class="legal__title">{title}</h1>
-    <div class="legal__body"><slot /></div>
+    <div class="legal__inner">
+      <h1 class="legal__title">{title}</h1>
+      <div class="legal__body"><slot /></div>
+    </div>
   </article>
 </Base>
 
@@ -21,6 +23,10 @@ const { title, description } = Astro.props;
     padding: calc(var(--pad) + 8rem) var(--pad) clamp(5rem, 9vw, 8rem);
     background: var(--ground);
     color: var(--ink);
+  }
+  .legal__inner {
+    max-width: 46rem;
+    margin-inline: auto;
   }
   .legal__title {
     margin: 0 0 clamp(2rem, 4vw, 3.5rem) -0.035em;
@@ -32,7 +38,6 @@ const { title, description } = Astro.props;
     text-transform: uppercase;
   }
   .legal__body {
-    max-width: 40rem;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
